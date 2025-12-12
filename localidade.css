@@ -1,0 +1,261 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ================================== */
+/* HEADER E NAVEGAÇÃO (DESKTOP)       */
+/* ================================== */
+
+.header-responsivo {
+    background-color: #535353; /* Azul primário */
+    color: white;
+    padding: 10px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    
+    /* PROPRIEDADES ADICIONADAS PARA FIXAR O HEADER NO TOPO */
+    position: fixed; /* Mude de 'sticky' ou padrão para 'fixed' */
+    top: 0;          /* Posição no topo da tela */
+    width: 100%;     /* Garante que o header ocupe toda a largura */
+    z-index: 1000;   /* Garante que o menu fique acima de todo o conteúdo */
+}
+
+.logo a {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: white;
+}
+
+/* Lista de Menu (Horizontal no Desktop) */
+.lista-menu {
+    list-style: none;
+    display: flex; /* Torna a lista horizontal */
+}
+
+.lista-menu li a {
+    display: block;
+    padding: 15px 20px;
+    color: white;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.lista-menu li a:hover {
+    background-color: #0056b3; /* Azul mais escuro no hover */
+}
+
+/* Botão de Menu Mobile (Escondido no Desktop) */
+.menu-toggle {
+    display: none; 
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5em;
+    cursor: pointer;
+}
+
+/* ================================== */
+/* MEDIA QUERY (MOBILE)               */
+/* ================================== */
+
+/* Estilos para telas com largura máxima de 768px (Tablets e Celulares) */
+@media (max-width: 768px) {
+    
+    /* 1. Mostrar o botão de menu (hambúrguer) */
+    .menu-toggle {
+        display: block;
+        padding: 5px; /* Adiciona padding para facilitar o clique */
+    }
+
+    /* 2. Ocultar e posicionar o menu de navegação */
+    .nav-menu {
+        /* Posiciona o menu abaixo do header, cobrindo a largura total */
+        position: absolute;
+        top: 100%; /* Fica logo abaixo do header */
+        left: 0;
+        width: 100%;
+        background-color: #007bff; 
+        
+        /* Ocultar o menu por padrão */
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-in-out; 
+    }
+
+    /* 3. Estilo do Menu Ativo (Visível) */
+    .nav-menu.active {
+        /* Define uma altura suficiente para mostrar todos os itens */
+        max-height: 300px; /* Ajuste se tiver mais itens */
+        border-top: 1px solid #0056b3;
+    }
+
+    /* 4. Mudar a lista para Vertical */
+    .lista-menu {
+        flex-direction: column; /* Faz os itens ficarem verticais */
+        width: 100%;
+        padding: 10px 0;
+    }
+
+    .lista-menu li {
+        text-align: center; /* Centraliza os itens na vertical */
+    }
+
+    .lista-menu li a {
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Remove a borda do último item */
+    .lista-menu li:last-child a {
+        border-bottom: none;
+    }
+}
+/*######################    aqui vai o main   ######################/*
+
+/* 1. Estilização da Seção Principal (Onde a imagem de fundo será aplicada) */
+.hero-section {
+    /* Define o contêiner como ponto de referência para os elementos internos posicionados */
+    position: relative; 
+    
+    /* Altura mínima para garantir que o fundo e o mapa sejam visíveis */
+    min-height: 800px; 
+    width: 100%;
+    
+    /* Configuração da Imagem de Fundo */
+    background-image: url('casa1.jpg'); /* Substitua 'casa1.jpg' pelo caminho correto */
+    background-size: cover; /* Faz a imagem cobrir toda a área sem distorcer */
+    background-position: center center; /* Centraliza a imagem no contêiner */
+    background-repeat: no-repeat; /* Evita repetição da imagem */
+    
+    /* Opcional: Adiciona uma sobreposição escura para melhorar a legibilidade do texto e do mapa */
+    /* Exemplo de filtro escuro: */
+    /* filter: brightness(70%); */ 
+}
+
+/* 2. Estilização do Texto Sobreposto */
+.text-overlay {
+    position: absolute; /* Permite posicionar o texto livremente sobre o fundo */
+    top: 10%; /* Posiciona 10% do topo da seção */
+    left: 50%; /* Centraliza o texto horizontalmente */
+    transform: translateX(-50%); /* Ajusta para centralização exata */
+    z-index: 10; /* Garante que o texto fique acima do mapa, se necessário */
+    color: white; /* Cor do texto para contraste com o fundo */
+    text-align: center;
+    padding: 10px 20px;
+    background-color: rgba(0, 0, 0, 0.5); /* Fundo semi-transparente para melhor leitura */
+    border-radius: 5px;
+}
+
+.text-overlay h1 {
+    margin: 0;
+    font-size: 2em;
+}
+
+
+/* 3. Estilização do Mapa Sobreposto */
+.map-overlay {
+    position: absolute; /* Permite posicionar o mapa livremente sobre o fundo */
+    width: 80%; /* Define a largura do mapa (80% da seção) */
+    max-width: 800px; /* Limite máximo de largura para desktops */
+    
+    bottom: 5%; /* Posiciona o mapa a 5% da parte inferior da seção */
+    left: 50%; /* Centraliza o mapa horizontalmente */
+    transform: translateX(-50%); /* Ajusta para centralização exata */
+    
+    /* Opcional: Estilos visuais */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    overflow: hidden; /* Garante que o iframe siga o arredondamento */
+    z-index: 5; /* Garante que o mapa fique acima do fundo */
+}
+
+.map-overlay iframe {
+    /* Garante que o iframe preencha todo o contêiner .map-overlay */
+    display: block; 
+    width: 100%;
+}
+
+/*###########  aqui vai o footer     #############*/
+
+footer {
+    background-color: #2c3e50; /* Cor de fundo escura (cinza-azulado) */
+    color: #ecf0f1; /* Cor do texto clara */
+    padding: 30px 20px; /* Espaçamento interno */
+    text-align: center;
+}
+
+/* Contêiner principal para centralizar e organizar */
+.footer-conteudo {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column; /* Em telas menores, o conteúdo fica em coluna */
+    align-items: center;
+    gap: 20px; /* Espaçamento entre o texto e os ícones */
+}
+
+/* Estilo para o parágrafo de direitos autorais */
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Contêiner dos ícones de Redes Sociais */
+.redes-sociais {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px; /* Espaço entre os ícones */
+}
+
+/* Estilo para os links de ícones */
+.redes-sociais a {
+    color: #ecf0f1; /* Cor dos ícones */
+    font-size: 1.5rem; /* Tamanho dos ícones (para Font Awesome) */
+    text-decoration: none; /* Remove sublinhado */
+    transition: color 0.3s ease; /* Transição suave na cor */
+    display: flex; /* Para centralizar ícones/imagens */
+    align-items: center;
+    justify-content: center;
+    width: 40px; /* Largura para o círculo/área de clique */
+    height: 40px; /* Altura para o círculo/área de clique */
+    border-radius: 50%; /* Transforma em círculo */
+    background-color: #34495e; /* Cor de fundo do círculo do ícone */
+}
+
+/* Efeito ao passar o mouse */
+.redes-sociais a:hover {
+    color: #3498db; /* Cor de destaque ao passar o mouse (azul) */
+    background-color: #2980b9; /* Cor de fundo de destaque */
+    transform: scale(1.1); /* Efeito sutil de zoom */
+}
+
+/* Estilo específico para a imagem do WhatsApp (se for manter PNG) */
+.redes-sociais a img {
+    width: 20px; /* Ajuste o tamanho da imagem para caber no círculo */
+    height: 20px;
+    vertical-align: middle;
+    border: none;
+}
+
+/* Media Query para telas maiores (Desktop) */
+@media (min-width: 768px) {
+    .footer-conteudo {
+        flex-direction: row; /* Em telas maiores, lado a lado */
+        justify-content: space-between; /* Distribui o conteúdo */
+    }
+}
